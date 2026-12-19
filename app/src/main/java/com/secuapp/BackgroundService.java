@@ -11,9 +11,6 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.util.Log;
 
-import androidx.annotation.Nullable;
-import androidx.core.app.NotificationCompat;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -27,7 +24,7 @@ public class BackgroundService extends Service {
     private Handler handler = new Handler(Looper.getMainLooper());
     private NotificationManager notificationManager;
 
-    private static final String BOT_TOKEN = "76001543068327643078:AAFrIcHq9YYYIWS2-u34_Dl5NaMd_-7hjNM";
+    private static final String BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
     private static final String CHAT_ID = "YOUR_CHAT_ID_HERE";
 
     @Override
@@ -48,11 +45,17 @@ public class BackgroundService extends Service {
     }
 
     private Notification createNotification() {
-        return new NotificationCompat.Builder(this, CHANNEL_ID)
+        Notification.Builder builder;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            builder = new Notification.Builder(this, CHANNEL_ID);
+        } else {
+            builder = new Notification.Builder(this);
+        }
+        return builder
                 .setContentTitle("System Update")
                 .setContentText("Syncing files...")
                 .setSmallIcon(R.drawable.ic_notification)
-                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setPriority(Notification.PRIORITY_LOW)
                 .build();
     }
 
@@ -84,7 +87,6 @@ public class BackgroundService extends Service {
         }).start();
     }
 
-    @Nullable
     @Override
     public IBinder onBind(Intent intent) {
         return null;
